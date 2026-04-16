@@ -17,7 +17,7 @@ const noteController = new NoteController(noteService);
 const router = Router();
 
 //definir las rutas para las notas 
-router.post("/", upload.single('image'), noteController.createNote);
-router.get("/", noteController.getNotesByUserId);
+router.post("/notes", upload.single('image'), noteController.createNote);
+router.get("/notes", noteController.getNotesByUserId);
 
 export default router;
