@@ -23,8 +23,8 @@ export default class NoteController {
             res.status(404).json({ error: error.message });
         }
     }
-////tarea
-    // ... dentro de la clase NoteController
+////TAREA AVANCE DE LO VISTO EN CLASES - GETBYID , UPDATE, DELETE
+    
 async updateNote(req, res) {
     try {
         const { id } = req.params;
@@ -47,7 +47,7 @@ async deleteNote(req, res) {
         const deleted = await this.noteService.deleteNote(id);
         
         if (!deleted) {
-            return res.status(404).json({ message: "No se pudo eliminar la nota" });
+            return res.status(404).json({ message: "Nota no encontrada" });
         }
         
         res.status(200).json({ message: "Nota eliminada correctamente" });
