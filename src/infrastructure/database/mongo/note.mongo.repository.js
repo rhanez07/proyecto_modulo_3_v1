@@ -17,4 +17,28 @@ export default class NoteMongoRepository {
     async findByUserId(userId) {
        return await NoteModel.find({ userId });
     }
+////TAREA AVANCE DE LO VISTO EN CLASES - GETBYID , UPDATE, DELETE
+    async update(id, noteEntity) {
+    
+    const updatedNote = await NoteModel.findByIdAndUpdate(
+      id,
+      {
+        title: noteEntity.title,
+        content: noteEntity.content,
+        imageUrl: noteEntity.imageUrl,
+        isPrivate: noteEntity.isPrivate,
+        password: noteEntity.password,
+      },
+      { new: true } 
+    );
+
+    return updatedNote ? updatedNote.toObject() : null;
+  }
+
+  async delete(id) {
+    
+    const deletedNote = await NoteModel.findByIdAndDelete(id);
+    
+    return deletedNote ? deletedNote.toObject() : null;
+  }
 }

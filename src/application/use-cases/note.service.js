@@ -16,4 +16,15 @@ export default class NoteService {
     async getNotesByUserId(userId){
         return await this.noteRepository.findByUserId(userId);
     }
+
+
+////TAREA AVANCE DE LO VISTO EN CLASES - GETBYID , UPDATE, DELETE
+async updateNote(id, noteData) {
+    
+    return await this.noteRepository.update(id, noteData);
+}
+
+async deleteNote(id) {
+    return await this.noteRepository.delete(id);
+}
 }
