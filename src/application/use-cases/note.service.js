@@ -27,4 +27,11 @@ async updateNote(id, noteData) {
 async deleteNote(id) {
     return await this.noteRepository.delete(id);
 }
+
+////TAREA INCORPORACION DE JWT EN LOS METODOS DE DELETE Y UPDATE
+async findById(id) {
+return await this.noteRepository.findById(id);
 }
+
+}
+

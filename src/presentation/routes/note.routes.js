@@ -32,4 +32,8 @@ router.put('/:id', (req, res) => noteController.updateNote(req, res));
 router.delete('/:id', (req, res) => noteController.deleteNote(req, res));
 
 
+////TAREA INCORPORACION DE JWT EN LOS METODOS DE DELETE Y UPDATE
+router.put("/:id", authMiddleware, (req, res) => noteController.updateNote(req, res) );
+router.delete("/:id", authMiddleware, (req, res) =>noteController.deleteNote(req, res));
+
 export default router;

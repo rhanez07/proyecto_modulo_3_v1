@@ -17,6 +17,14 @@ export default class NoteMongoRepository {
     async findByUserId(userId) {
        return await NoteModel.find({ userId });
     }
+
+////TAREA INCORPORACION DE JWT EN LOS METODOS DE DELETE Y UPDATE
+    async findById(id) {
+const note = await NoteModel.findById(id);
+return note ? note.toObject() : null;
+}
+
+
 ////TAREA AVANCE DE LO VISTO EN CLASES - GETBYID , UPDATE, DELETE
     async update(id, noteEntity) {
     
